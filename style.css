@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+/* ─── Light Theme ─── */
+:root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --card: rgba(255, 255, 255, 0.86);
+    --stroke: rgba(148, 163, 184, 0.35);
+    --accent: #0ea5e9;
+    --accent-deep: #2563eb;
+    --glow: rgba(14, 165, 233, 0.18);
+    --bg-gradient-1: #e0f2fe;
+    --bg-gradient-2: #fee2e2;
+    --bg-from: #f8fafc;
+    --bg-to: #eef2ff;
+    --success-bg: rgba(16, 185, 129, 0.1);
+    --success-text: #059669;
+    --warning-bg: rgba(245, 158, 11, 0.1);
+    --warning-text: #d97706;
+    --danger-bg: rgba(239, 68, 68, 0.1);
+    --danger-text: #dc2626;
+    --tag-bg: rgba(14, 165, 233, 0.08);
+    --tag-text: var(--accent-deep);
+    --uploader-bg: rgba(255, 255, 255, 0.6);
+    --toggle-bg: rgba(148, 163, 184, 0.25);
+    --toggle-knob: white;
+    --toggle-active: var(--accent);
+}
+
+/* ─── Dark Theme ─── */
+[data-theme="dark"] .stApp,
+.dark-mode .stApp {
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --card: rgba(30, 41, 59, 0.88);
+    --stroke: rgba(100, 116, 139, 0.35);
+    --accent: #38bdf8;
+    --accent-deep: #60a5fa;
+    --glow: rgba(56, 189, 248, 0.2);
+    --bg-gradient-1: rgba(14, 165, 233, 0.08);
+    --bg-gradient-2: rgba(239, 68, 68, 0.06);
+    --bg-from: #0f172a;
+    --bg-to: #1e293b;
+    --success-bg: rgba(16, 185, 129, 0.15);
+    --success-text: #34d399;
+    --warning-bg: rgba(245, 158, 11, 0.15);
+    --warning-text: #fbbf24;
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --danger-text: #f87171;
+    --tag-bg: rgba(56, 189, 248, 0.12);
+    --tag-text: var(--accent);
+    --uploader-bg: rgba(30, 41, 59, 0.6);
+    --toggle-bg: rgba(100, 116, 139, 0.4);
+    --toggle-knob: #1e293b;
+    --toggle-active: var(--accent);
+    background:
+        radial-gradient(1100px 500px at 10% -10%, var(--bg-gradient-1) 0%, transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, var(--bg-gradient-2) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-from) 0%, var(--bg-to) 100%) !important;
+    color: var(--ink) !important;
+}
+
+/* ─── Base ─── */
+.stApp {
+    background:
+        radial-gradient(1100px 500px at 10% -10%, var(--bg-gradient-1) 0%, transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, var(--bg-gradient-2) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-from) 0%, var(--bg-to) 100%);
+    color: var(--ink);
+}
+
+h1, h2, h3, .headline {
+    font-family: 'Fraunces', serif;
+    letter-spacing: -0.5px;
+}
+
+body, p, label, .stMarkdown, .stButton button, .stFileUploader, .stTextInput, .stNumberInput {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ─── Hero ─── */
+.hero {
+    background: var(--card);
+    border: 1px solid var(--stroke);
+    border-radius: 20px;
+    padding: 28px 30px 26px 30px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(6px);
+    animation: rise 0.6s ease-out both;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero .badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+}
+
+/* ─── Dark Mode Toggle ─── */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.theme-toggle .toggle-track {
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background: var(--toggle-bg);
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.theme-toggle .toggle-track.active {
+    background: var(--toggle-active);
+}
+
+.theme-toggle .toggle-knob {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--toggle-knob);
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle .toggle-track.active .toggle-knob {
+    transform: translateX(20px);
+}
+
+.theme-toggle .toggle-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+/* ─── Cards ─── */
+.card {
+    background: var(--card);
+    border: 1px solid var(--stroke);
+    border-radius: 16px;
+    padding: 18px 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    animation: rise 0.6s ease-out both;
+}
+
+.card-title {
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    margin-bottom: 6px;
+}
+
+.stat {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.stat-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* ─── Result Tags ─── */
+.result-tag {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.result-tag.success {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.result-tag.warning {
+    background: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.result-tag.danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+/* ─── Buttons ─── */
+.stButton button {
+    background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+    color: white;
+    border-radius: 12px;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    box-shadow: 0 10px 18px var(--glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stButton button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 24px rgba(37, 99, 235, 0.25);
+}
+
+/* ─── File Uploader ─── */
+.stFileUploader > div {
+    border: 1px dashed rgba(37, 99, 235, 0.4);
+    background: var(--uploader-bg);
+    border-radius: 14px;
+    padding: 12px;
+}
+
+/* ─── Streamlit Widget Overrides ─── */
+/* Text inputs, number inputs, select boxes */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox select,
+.stTextArea textarea,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input {
+    background: var(--card) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--stroke) !important;
+    border-radius: 10px !important;
+}
+
+/* Labels and captions */
+.stSlider label,
+.stCheckbox label,
+.stSelectbox label,
+.stTextInput label,
+.stNumberInput label,
+.stFileUploader label,
+.stRadio label,
+.stTextArea label,
+[data-testid="stWidgetLabel"] p,
+[data-testid="stMarkdownContainer"] p {
+    color: var(--ink) !important;
+}
+
+/* Slider value display */
+[data-testid="stThumbValue"],
+[data-testid="stTickBarMin"],
+[data-testid="stTickBarMax"] {
+    color: var(--muted) !important;
+}
+
+/* Checkbox */
+.stCheckbox span {
+    color: var(--ink) !important;
+}
+
+/* Expander */
+[data-testid="stExpander"] {
+    border: 1px solid var(--stroke) !important;
+    border-radius: 12px !important;
+    background: var(--card) !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary span {
+    color: var(--ink) !important;
+}
+
+[data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+    background: transparent !important;
+}
+
+/* Toggle switch */
+[data-testid="stToggle"] label span {
+    color: var(--ink) !important;
+}
+
+/* Alert / warning / success boxes */
+[data-testid="stAlert"] {
+    background: var(--card) !important;
+    border-color: var(--stroke) !important;
+    color: var(--ink) !important;
+}
+
+/* Download button */
+.stDownloadButton button {
+    background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+    color: white;
+    border-radius: 12px;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    box-shadow: 0 10px 18px var(--glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stDownloadButton button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 24px rgba(37, 99, 235, 0.25);
+}
+
+/* Progress bar */
+[data-testid="stProgressBar"] > div {
+    background: var(--stroke) !important;
+    border-radius: 8px !important;
+}
+
+[data-testid="stProgressBar"] > div > div {
+    background: linear-gradient(90deg, var(--accent), var(--accent-deep)) !important;
+    border-radius: 8px !important;
+}
+
+/* Sidebar & main content area text */
+.stApp [data-testid="stHeader"],
+.stApp header {
+    background: transparent !important;
+}
+
+/* Tooltip / help icon */
+[data-testid="stTooltipIcon"] {
+    color: var(--muted) !important;
+}
+
+/* ─── Misc ─── */
+.note {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.file-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 12px;
+    font-weight: 500;
+    margin: 2px 4px 2px 0;
+}
+
+/* ─── Compression Summary Table ─── */
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.summary-table th {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 2px solid var(--stroke);
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.summary-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--stroke);
+    color: var(--ink);
+}
+
+.summary-table tr:last-child td {
+    border-bottom: none;
+}
+
+.summary-table tr:hover td {
+    background: var(--tag-bg);
+}
+
+/* ─── Keyframes ─── */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
